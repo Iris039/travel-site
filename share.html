@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowMap V2 - 자료실</title>
+    <!-- 제이쿼리 라이브러리 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- 커스텀 스타일 시트 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 헤더 및 네비게이션 -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span style="color: var(--accent-color);">●</span> FlowMap
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">캔버스</a></li>
+                <li><a href="share.html" class="active">자료실</a></li>
+                <li><a href="support.html">지원센터</a></li>
+                <li><a href="login.html" id="auth-link">로그인</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="share-wrapper">
+            <!-- 업로드 영역 -->
+            <div id="drop-zone" class="upload-area">
+                <div class="upload-icon">📁</div>
+                <p>클릭하거나 파일을 이곳에 드롭하세요</p>
+                <p class="upload-hint">(이미지, ZIP 파일 지원)</p>
+                <input type="file" id="file-input" multiple style="display: none;">
+            </div>
+
+            <!-- 필터 및 툴바 -->
+            <div class="share-toolbar">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">전체</button>
+                    <button class="filter-btn" data-filter="image">이미지</button>
+                    <button class="filter-btn" data-filter="zip">압축파일</button>
+                </div>
+            </div>
+
+            <!-- 파일 목록 그리드 -->
+            <div id="file-grid" class="file-grid">
+                <!-- 파일 카드가 자바스크립트로 생성됩니다 -->
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <p>&copy; 2025 FlowMap. All rights reserved.</p>
+    </footer>
+
+    <!-- 커스텀 스크립트 -->
+    <script src="script.js"></script>
+</body>
+</html>

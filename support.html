@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowMap - 지원센터</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span style="color: var(--accent-color);">●</span> FlowMap
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">캔버스</a></li>
+                <li><a href="share.html">자료실</a></li>
+                <li><a href="support.html" class="active">지원센터</a></li>
+                <li><a href="login.html" id="auth-link">로그인</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1 style="text-align: center; margin-bottom: 2rem; margin-top: 2rem;">자주 묻는 질문 (FAQ)</h1>
+
+            <!-- FAQ 섹션 -->
+            <div class="faq-section">
+                <!-- FAQ 아이템 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        FlowMap이 무엇인가요?
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        FlowMap은 선형 노트와 무한 캔버스의 장점을 결합한 비주얼 지식 관리 도구입니다. 생각을 공간적으로 정리할 수 있습니다.
+                    </div>
+                </div>
+
+                <!-- FAQ 아이템 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        노트는 어떻게 만드나요?
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        캔버스(홈 페이지)의 빈 공간을 우클릭하면 컨텍스트 메뉴가 나타나며, 여기서 텍스트 박스나 노트를 생성할 수 있습니다.
+                    </div>
+                </div>
+
+                <!-- FAQ 아이템 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        어떻게 노트끼리 이을 수 있나요?
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        alt+좌클릭을 사용하여 노트끼리 이을 수 있습니다.
+                    </div>
+                </div>
+
+                <!-- FAQ 아이템 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        데이터가 저장되나요?
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        네, FlowMap은 브라우저의 로컬 스토리지를 사용하여 노트와 위치를 자동으로 저장합니다. 데이터는 사용자의 기기에 안전하게 보관됩니다.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FlowMap. All rights reserved.</p>
+    </footer>
+
+    <!-- 커스텀 스크립트 -->
+    <script src="script.js"></script>
+</body>
+
+</html>

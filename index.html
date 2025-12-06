@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowMap V2 - Infinite Canvas</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- 제이쿼리 UI 라이브러리 (드래그 앤 드롭 등) -->
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span style="color: var(--accent-color);">●</span> FlowMap
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">캔버스</a></li>
+                <li><a href="share.html">자료실</a></li>
+                <li><a href="support.html">지원센터</a></li>
+                <li><a href="login.html" id="auth-link">로그인</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 무한 스크롤 컨테이너 -->
+        <div id="canvas-container">
+            <!-- 실제 대형 캔버스 영역 -->
+            <div id="canvas-content">
+                <!-- 연결 선을 그리기 위한 SVG 레이어 -->
+                <svg id="connection-layer">
+                    <!-- 자바스크립트로 선이 이곳에 그려집니다 -->
+                </svg>
+
+                <!-- 노트들이 이곳에 추가됩니다 -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FlowMap. All rights reserved.</p>
+    </footer>
+
+    <!-- 우클릭 컨텍스트 메뉴 -->
+    <div id="context-menu">
+        <div class="menu-item" id="add-text-note">
+            <span>📝</span> 텍스트 박스 추가
+        </div>
+        <div class="menu-item" id="add-card-note">
+            <span>🗂️</span> 노트 추가
+        </div>
+    </div>
+
+    <!-- 커스텀 스크립트 (로직) -->
+    <script src="script.js"></script>
+</body>
+
+</html>

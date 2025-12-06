@@ -1,0 +1,614 @@
+@charset "UTF-8";
+
+/* 폰트 */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+/* =======================
+   1. 전역 변수 및 초기화
+   =======================*/
+:root {
+    --bg-color: #ffffff;
+    --text-color: #2d3436;
+    --accent-color: #00d2d3;
+    --accent-hover: #01a3a4;
+    --nav-bg: rgba(255, 255, 255, 0.95);
+    --border-color: #dfe6e9;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.1);
+    --note-card-bg: #ffffff;
+    --note-text-bg: transparent;
+    --highlight-color: rgba(0, 210, 211, 0.15);
+    /* 오늘 날짜 강조색 */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* height 대신 min-height 사용으로 스크롤 허용 */
+    /* overflow: hidden; 제거 -> 브라우저 기본 스크롤 허용 */
+}
+
+/* =====================
+   2. 헤더 및 네비게이션
+   ===================== */
+header {
+    background-color: var(--nav-bg);
+    padding: 0.8rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    flex-shrink: 0;
+    position: sticky;
+    /* 상단 고정 */
+    top: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #636e72;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: rgba(0, 210, 211, 0.1);
+    color: var(--accent-hover);
+}
+
+#user-status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#welcome-msg {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+
+/* 메인 컨텐츠 영역 */
+main {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* overflow: hidden; 제거 -> 내부 컨텐츠에 따라 늘어나도록 함 */
+}
+
+/* 푸터 */
+footer {
+    background-color: var(--nav-bg);
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: #636e72;
+    flex-shrink: 0;
+    z-index: 1000;
+}
+
+/* =========================================
+   3. 메인 캔버스 (Infinite Canvas)
+   ========================================= */
+#canvas-container {
+    width: 100%;
+    height: calc(100vh - 60px - 50px);
+    /* 헤더, 푸터 제외한 높이 계산 (대략적) */
+    min-height: 600px;
+    /* 최소 높이 보장 */
+    overflow: auto;
+    /* 내부 스크롤 */
+    background-color: #f5f6fa;
+    position: relative;
+}
+
+#canvas-content {
+    width: 3000px;
+    height: 3000px;
+    background-color: #ffffff;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.05);
+    background-image: radial-gradient(#dfe6e9 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* 연결 선 레이어 (SVG) */
+#connection-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.connection-line {
+    stroke: var(--accent-color);
+    stroke-width: 2px;
+    fill: none;
+    opacity: 0.6;
+}
+
+/* 노트 스타일 */
+.note {
+    position: absolute;
+    min-width: 150px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    transition: box-shadow 0.2s, transform 0.1s;
+}
+
+.note:hover {
+    z-index: 100;
+}
+
+.note.selected {
+    outline: 2px solid var(--accent-color);
+}
+
+/* 카드 스타일 노트 */
+.note.card-style {
+    background-color: var(--note-card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    padding: 0;
+    overflow: hidden;
+}
+
+.note.card-style:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.note.card-style .note-header {
+    background-color: #f1f2f6;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+}
+
+.note.card-style .note-content {
+    padding: 12px;
+    background: transparent;
+}
+
+/* 텍스트 박스 스타일 노트 */
+.note.text-style {
+    background-color: transparent;
+    border: 1px dashed transparent;
+    padding: 5px;
+}
+
+.note.text-style:hover {
+    border-color: var(--border-color);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.note.text-style .note-header {
+    display: none;
+    cursor: move;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.05);
+    margin-bottom: 5px;
+    border-radius: 4px;
+}
+
+.note.text-style:hover .note-header {
+    display: block;
+}
+
+.note-content {
+    width: 100%;
+    height: 100%;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    background: transparent;
+}
+
+.delete-btn {
+    cursor: pointer;
+    color: #ff7675;
+    font-weight: bold;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* 컨텍스트 메뉴 */
+#context-menu {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    z-index: 2000;
+    min-width: 180px;
+    overflow: hidden;
+    animation: fadeIn 0.1s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.menu-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.menu-item:hover {
+    background-color: #f1f2f6;
+    color: var(--accent-color);
+}
+
+/* =========================================
+   4. 자료실 (Share / Resource Library)
+   ========================================= */
+.share-wrapper {
+    width: 100%;
+    min-height: calc(100vh - 150px);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 업로드 영역 */
+.upload-area {
+    background-color: #ffffff;
+    border: 2px dashed #dfe6e9;
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-area:hover, .upload-area.dragover {
+    border-color: var(--accent-color);
+    background-color: rgba(0, 210, 211, 0.05);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.upload-hint {
+    color: #b2bec3;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* 툴바 및 필터 */
+.share-toolbar {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+    background: #f1f2f6;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.filter-btn {
+    border: none;
+    background: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #636e72;
+    transition: all 0.2s;
+}
+
+.filter-btn.active {
+    background-color: white;
+    color: var(--accent-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* 파일 그리드 */
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+/* 파일 카드 */
+.file-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.file-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.file-preview {
+    height: 140px;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.file-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.file-icon {
+    font-size: 3rem;
+}
+
+.file-info {
+    padding: 12px;
+    flex: 1;
+}
+
+.file-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-meta {
+    font-size: 0.8rem;
+    color: #b2bec3;
+    display: flex;
+    justify-content: space-between;
+}
+
+.file-actions {
+    padding: 10px;
+    border-top: 1px solid #f1f2f6;
+    display: flex;
+    gap: 10px;
+}
+
+.file-btn {
+    flex: 1;
+    border: 1px solid var(--border-color);
+    background: white;
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    transition: all 0.2s;
+}
+
+.file-btn:hover {
+    background-color: #f1f2f6;
+}
+
+.file-btn.delete {
+    color: #ff7675;
+    border-color: #ff7675;
+}
+
+.file-btn.delete:hover {
+    background-color: #ff7675;
+    color: white;
+}
+
+/* =========================================
+   5. 로그인 및 지원센터 (Login & Support)
+   ========================================= */
+/* 로그인 페이지 */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.auth-card {
+    background: white;
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 1rem;
+}
+
+.auth-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.toggle-auth {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #636e72;
+}
+
+.toggle-link {
+    color: var(--accent-color);
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* 지원센터 페이지 */
+.faq-section {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.faq-item {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background: white;
+}
+
+.faq-question {
+    padding: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    transition: background 0.2s;
+}
+
+.faq-question:hover {
+    background: #f1f2f6;
+}
+
+.faq-answer {
+    padding: 1.5rem;
+    display: none;
+    border-top: 1px solid var(--border-color);
+    line-height: 1.7;
+    color: #636e72;
+}
+
+/* 반응형 (Mobile) */
+@media (max-width: 768px) {
+    .calendar-grid {
+        grid-template-columns: repeat(1, 1fr);
+        grid-template-rows: auto;
+        overflow-y: auto;
+    }
+
+    .cal-cell {
+        min-height: 80px;
+    }
+
+    .cal-header {
+        display: none;
+    }
+}

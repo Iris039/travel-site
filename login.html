@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowMap V2 - Login</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span style="color: var(--accent-color);">●</span> FlowMap
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">캔버스</a></li>
+                <li><a href="share.html">자료실</a></li>
+                <li><a href="support.html">지원센터</a></li>
+                <li><a href="login.html" class="active" id="auth-link">로그인</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="login-wrapper">
+            <!-- 로그인/회원가입 카드 -->
+            <div class="auth-card">
+                <h2 class="auth-title" id="form-title">로그인</h2>
+                <form class="auth-form" id="auth-form">
+                    <input type="text" id="username" placeholder="아이디" required>
+                    <input type="password" id="password" placeholder="비밀번호" required>
+                    <button type="submit" class="auth-btn" id="submit-btn">로그인</button>
+                </form>
+
+                <!-- 모드 전환 (로그인 <-> 회원가입) -->
+                <div class="toggle-auth">
+                    <span id="toggle-text">계정이 없으신가요?</span>
+                    <span class="toggle-link" id="toggle-btn">회원가입</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <p>&copy; 2025 FlowMap. All rights reserved.</p>
+    </footer>
+
+    <!-- 커스텀 스크립트 -->
+    <script src="script.js"></script>
+</body>
+
+</html>
